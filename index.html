@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="utf-8">
+        <title>トップページ | 千社札シミュレーター</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="icon" href="img/favicon.ico">
+        <link rel="stylesheet" href="https://cdn.skypack.dev/sanitize.css">    
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="https://typesquare.com/fonts.css">
+
+        <!-- JQuery -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+        <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui-touch-punch/0.2.3/jquery.ui.touch-punch.min.js"></script>
+
+        <!-- JS -->
+        <script src="js/main.js"></script>
+
+    </head>
+    <body>
+        <header>
+
+        </header>
+        <main>
+            <div id="container-main">
+                <div id="container-left">
+                    <div id="container-canvas-export">
+                        <canvas id="canvas-export" width="104" height="290"></canvas>
+                        <canvas id="canvas-highlight" width="104" height="290"></canvas>
+                        <div id="anchor-text-upper" style="width: 100px; height: 100px;"></div>
+                        <div id="anchor-text-lower" style="width: 100px; height: 100px;"></div>
+                        <div id="anchor-image" style="width: 100px; height: 100px;"></div>
+                    </div>
+                    <canvas id="canvas-text" width="104" height="290"></canvas>
+                    <canvas id="canvas-upscaled" width="688" height="1920"></canvas>
+                </div>
+                <div id="container-right">
+                    <div id="container-quick" class="always-on-top pro-only">
+                        <ul id="ul-quick">
+                            <li><a id="a-undo">元に戻す</a></li>
+                            <li><a id="a-redo">やり直し</a></li>
+                            <li class="visible-pc"><a href="#container-upper">上部</a></li>
+                            <li class="visible-pc"><a href="#container-lower">下部</a></li>
+                            <li class="visible-pc"><a href="#container-picture">画像</a></li>
+                            <li class="visible-pc"><a href="#container-others">背景</a></li>
+                            <li><a href="#container-settings">システム</a></li>
+                        </ul>
+                    </div>
+                    <div id="container-right-lower">
+                        <div id="container-upper">                    
+                            <p>上部</p>
+                            <table class="table-text_settings">
+                                <tr>
+                                    <th>テキスト</th>
+                                    <td><input type="text" value="開運" class="update-input highlight-text-upper" id="input-text_a" maxlength="5"></td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th>フォントサイズ</th>
+                                    <td><input type="number" value="55" class="update-input highlight-text-upper" id="input-font_size" min="5" max="80">px</td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th>字間の長さ</th>
+                                    <td><input type="number" value="-8" class="update-input highlight-text-upper" id="input-spacing" min="-10" max="100"></td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th>横位置</th>
+                                    <td><input type="number" value="52" class="highlight-select update-input highlight-x-upper" id="input-text_x" min="0" max="104"></td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th>縦位置</th>
+                                    <td><input type="number" value="58" class="highlight-select update-input highlight-y-upper" id="input-text_y" min="0" max="290"></td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th>線の太さ</th>
+                                    <td><input type="number" value="3" class="update-input highlight-border-upper" id="input-border" min="0" max="10"></td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th>太字</th>
+                                    <td><input type="checkbox" class="update-input" id="input-bold" checked></td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th>イタリック体</th>
+                                    <td><input type="checkbox" class="update-input" id="input-italic"></td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th>フォントの種類</th>
+                                    <td>
+                                        <select id="select-font-text" class="update-font">
+                                            <option selected>衡山毛筆フォント</option>
+                                            <option>明朝体</option>
+                                            <option>ゴシック体</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="tr-color pro-only">
+                                    <th>文字色</th>
+                                    <td>
+                                        <ul class="ul-colors">
+                                            <li>赤<input type="number" value="0" class="update-input highlight-text-upper" id="input-color-text-r" min="0" max="255"></li>
+                                            <li>緑<input type="number" value="0" class="update-input highlight-text-upper" id="input-color-text-g" min="0" max="255"></li>
+                                            <li>青<input type="number" value="0" class="update-input highlight-text-upper" id="input-color-text-b" min="0" max="255"></li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th></th>
+                                    <td><p>文字色は0~255の間で指定</p></td>
+                                </tr>
+                                <tr class="tr-color pro-only">
+                                    <th>文字の枠線色</th>
+                                    <td>
+                                        <ul class="ul-colors">
+                                            <li>赤<input type="number" value="255" class="update-input highlight-border-upper" id="input-color-text_border-r" min="0" max="255"></li>
+                                            <li>緑<input type="number" value="255" class="update-input highlight-border-upper" id="input-color-text_border-g" min="0" max="255"></li>
+                                            <li>青<input type="number" value="255" class="update-input highlight-border-upper" id="input-color-text_border-b" min="0" max="255"></li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </table>
+                            <div class="pro-only">
+                                <p>位置の整列</p>
+                                <button id="button-default-y">縦位置</button>
+                                <button id="button-default-x">横位置</button>
+                            </div>
+                        </div>
+                        <div id="container-lower">   
+                            <p>下部</p>
+                            <table class="table-text_settings">
+                                <tr>
+                                    <th>テキスト</th>
+                                    <td><input type="text" value="招福" class="update-input highlight-text-lower" id="input-text_b" maxlength="5"></td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th>フォントサイズ</th>
+                                    <td><input type="number" value="55" class="update-input highlight-text-lower" id="input-font_size_lower" min="5" max="80">px</td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th>字間の長さ</th>
+                                    <td><input type="number" value="-8" class="update-input highlight-text-lower" id="input-spacing_lower" min="-10" max="100"></td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th>横位置</th>
+                                    <td><input type="number" value="52" class="highlight-select update-input highlight-x-lower" id="input-text_x_lower" min="0" max="104"></td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th>縦位置</th>
+                                    <td><input type="number" value="222" class="highlight-select update-input  highlight-y-lower" id="input-text_y_lower" min="0" max="290"></td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th>線の太さ</th>
+                                    <td><input type="number" value="3" class="update-input highlight-border-lower" id="input-border_lower" min="0" max="10"></td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th>太字</th>
+                                    <td><input type="checkbox" class="update-input" id="input-bold_lower" checked></td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th>イタリック体</th>
+                                    <td><input type="checkbox" class="update-input" id="input-italic_lower"></td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th>フォントの種類</th>
+                                    <td>
+                                        <select id="select-font-text_lower" class="update-font">
+                                            <option selected>衡山毛筆フォント</option>
+                                            <option>明朝体</option>
+                                            <option>ゴシック体</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr class="tr-color pro-only">
+                                    <th>文字色</th>
+                                    <td>
+                                        <ul class="ul-colors">
+                                            <li>赤<input type="number" value="0" class="update-input highlight-text-lower" id="input-color-text_lower-r" min="0" max="255"></li>
+                                            <li>緑<input type="number" value="0" class="update-input highlight-text-lower" id="input-color-text_lower-g" min="0" max="255"></li>
+                                            <li>青<input type="number" value="0" class="update-input highlight-text-lower" id="input-color-text_lower-b" min="0" max="255"></li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr class="pro-only">
+                                    <th></th>
+                                    <td><p>文字色は0~255の間で指定</p></td>
+                                </tr>
+                                <tr class="tr-color pro-only">
+                                    <th>文字の枠線色</th>
+                                    <td>
+                                        <ul class="ul-colors">
+                                            <li>赤<input type="number" value="255" class="update-input highlight-border-lower" id="input-color-text_border_lower-r" min="0" max="255"></li>
+                                            <li>緑<input type="number" value="255" class="update-input highlight-border-lower" id="input-color-text_border_lower-g" min="0" max="255"></li>
+                                            <li>青<input type="number" value="255" class="update-input highlight-border-lower" id="input-color-text_border_lower-b" min="0" max="255"></li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </table>
+                            <div class="pro-only">
+                                <p>位置の整列</p>
+                                <button id="button-default-y_lower">縦位置</button>
+                                <button id="button-default-x_lower">横位置</button>               
+                            </div>
+                        </div>
+                        <div id="container-picture">
+                            <p>画像</p>
+                            <table class="table-text_settings">
+                                <tr>
+                                    <th>画像</th>
+                                    <td>
+                                        <select id="select-image" class="update-change">
+                                            <option>非表示</option>
+                                            <option selected>千万両</option>
+                                            <option>パスポート</option>
+                                            <option>我愛你</option>
+                                            <option>信号機</option>
+                                            <option>合格</option>
+                                            <option>福助</option>
+                                            <option>力士</option>
+                                            <option>画像をアップロードする</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr id="tr-image-file" hidden><th>画像ファイル</th><td><input type="file" id="input-image_file" accept="image/*"></td></tr>
+                                <tr class="pro-only"><th>横位置</th><td><input type="number" value="52" min="0" max="104" class="update-input highlight-select highlight-image-x" id="input-image_x">px</td></tr>
+                                <tr class="pro-only"><th>縦位置</th><td><input type="number" value="145" min="0" max="290" class="update-input highlight-select highlight-image-y" id="input-image_y">px</td></tr>
+                                <tr class="pro-only"><th>大きさ</th><td><input type="number" value="60" min="1" max="100" class="update-input highlight-image-size" id="input-image_size">%</td></tr>
+                            </table>
+                            <div class="pro-only">
+                                <p>位置の整列</p>
+                                <button id="button-default-image-y">縦位置</button>
+                                <button id="button-default-image-x">横位置</button>
+                            </div>
+                        </div>
+                        <div id="container-others" class="pro-only">
+                            <p>背景色</p>
+                            <ul class="ul-colors">
+                                <li>赤<input type="number" value="255" class="update-input" id="input-color-bg-r" min="0" max="255"></li>
+                                <li>緑<input type="number" value="0" class="update-input" id="input-color-bg-g" min="0" max="255"></li>
+                                <li>青<input type="number" value="0" class="update-input" id="input-color-bg-b" min="0" max="255"></li>
+                            </ul>
+                            <p>背景 枠色</p>
+                            <ul class="ul-colors">
+                                <li>赤<input type="number" value="0" class="update-input" id="input-color-bg-border-r" min="0" max="255"></li>
+                                <li>緑<input type="number" value="0" class="update-input" id="input-color-bg-border-g" min="0" max="255"></li>
+                                <li>青<input type="number" value="0" class="update-input" id="input-color-bg-border-b" min="0" max="255"></li>
+                            </ul>
+                        </div>
+                        <div id="container-simple" class="easy-only">
+                            <div id="container-simple-inside">
+                                <div>
+                                    <p>背景色</p>
+                                    <select id="select-color-bg" class="update-change">
+                                        <option selected>赤</option>
+                                        <option>緑</option>
+                                        <option>青</option>
+                                    </select>                        
+                                    <p>文字色</p>
+                                    <select id="select-color-text" class="update-change">
+                                        <option selected>黒</option>
+                                        <option>赤</option>
+                                        <option>緑</option>
+                                        <option>青</option>
+                                    </select>     
+                                </div>                   
+                                <div>
+                                    <p>配置パターン</p>
+                                    <ul id="ul-patterns">
+                                        <li>
+                                            <p>パターン1<input type="radio" name="place" value="1" id="radio-patterns-1" checked></p>
+                                            <img src="img/pattern1.png" alt="">
+                                        </li>
+                                        <li>
+                                            <p>パターン2<input type="radio" name="place" value="2" id="radio-patterns-2"></p>
+                                            <img src="img/pattern2.png" alt="">
+                                        </li>
+                                        <li>
+                                            <p>パターン3<input type="radio" name="place" value="3" id="radio-patterns-3"></p>   
+                                            <img src="img/pattern3.png" alt="">                                        
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="container-settings">
+                            <ul id="ul-settings">
+                                <li class="easy-only"><a id="button-pro" class="button"><p>高度な設定</p></a></li>
+                                <li class="pro-only"><a id="button-easy" class="button"><p>簡易モード</p></a></li>
+                                <li><a id="button-export" class="button"><p>ファイルに保存</p></a></li>
+                            </ul>                            
+                        </div>    
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer>
+
+        </footer>
+    </body>
+</html>
