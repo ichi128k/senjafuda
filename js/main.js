@@ -165,6 +165,8 @@ $(function()
     $(
         function()
         {
+            let url = window.location.href;
+
             canvas = document.getElementById('canvas-export');
             canvasT = document.getElementById('canvas-text');
             canvasH = document.getElementById('canvas-highlight');
@@ -175,13 +177,13 @@ $(function()
             ctxH = canvasH.getContext('2d');
             ctxU = canvasU.getContext('2d');
 
-            images[0].src = "../img/manekineko1.png";
-            images[1].src = "../img/manekineko2.png";
-            images[2].src = "../img/manekineko3.png";
-            images[3].src = "../img/manekineko4.png";
-            images[4].src = "../img/manekineko5.png";
-            images[5].src = "../img/fukusuke.png";
-            images[6].src = "../img/sumou.png";
+            images[0].src = new URL("img/manekineko1.png", url);
+            images[1].src = new URL("img/manekineko2.png", url);
+            images[2].src = new URL("img/manekineko3.png", url);
+            images[3].src = new URL("img/manekineko4.png", url);
+            images[4].src = new URL("img/manekineko5.png", url);
+            images[5].src = new URL("img/fukusuke.png", url);
+            images[6].src = new URL("img/sumou.png", url);
 
             updateVariables();
             updateCanvas();
@@ -190,8 +192,6 @@ $(function()
             setEasyMode();
             maxRewindCount *= 2;
             initRewinds();
-
-            //addRewind(Operation.Initialize, "");
         }
     );
 
